@@ -1,0 +1,56 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('1. Clonar Código') {
+            steps {
+                echo 'Descargando el código más reciente desde GitHub...'
+                checkout scm
+            }
+        }
+
+        stage('2. Construir Imagen Docker') {
+            steps {
+                echo 'Construyendo imagen Docker...'
+                sh '''
+                    # Eliminar imagen anterior si existe
+                    docker rmi -f flask_app_image || true
+
+                    # Construir nueva imagen desde Dockerfile
+                    docker build -t flask_app_image .
+                '''
+            }
+        }
+
+        stage('3. Desplegar Contenedor') {
+            steps {
+                echo 'Levantando contenedor con la aplicación...'
+                sh '''
+                    # Eliminar contenedor anterior si existe
+                    docker rm -f flask_app_container || true
+
+                    # Crear y ejecutar nuevo contenedor
+                    docker run -d --name flask_app_container -p 5000:5000 flask_app_image
+                '''
+            }
+        }
+
+        stage('4. Verificar Base de Datos') {
+            steps {
+                echo 'Comprobando tablas creadas en SQLite...'
+                sh '''
+                    docker exec flask_app_container sqlite3 example.db ".tables"
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo '¡Pipeline finalizado! La aplicación y la base de datos se desplegaron en contenedor Docker.'
+        }
+        failure {
+            echo 'El pipeline falló. Revisa los logs para más detalles.'
+        }
+    }
+}

@@ -1,0 +1,22 @@
+# Entorno virtual de Python
+venv/
+ENV/
+
+# Archivos de base de datos
+*.db
+*.sqlite3
+
+# Archivos de configuración locales
+*.pyc
+__pycache__/
+
+# Logs
+*.log
+
+# Archivos temporales
+*.tmp
+*.swp
+*.bak
+
+# Archivos de despliegue
+/var/jenkins_home/deploy/
