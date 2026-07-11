@@ -1,22 +1,41 @@
-# Entorno virtual de Python
+# Entornos virtuales de Python
 venv/
 ENV/
+env/
 
-# Archivos de base de datos
-*.db
-*.sqlite3
-
-# Archivos de configuración locales
-*.pyc
+# Cachés y archivos temporales de Python
 __pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Archivos de base de datos locales
+*.db
+example.db
 
 # Logs
 *.log
 
-# Archivos temporales
-*.tmp
-*.swp
-*.bak
+# Archivos de configuración locales (variables sensibles)
+*.env
+.env.*
 
-# Archivos de despliegue
-/var/jenkins_home/deploy/
+# Archivos de compilación y dependencias
+*.egg-info/
+dist/
+build/
+
+# Docker
+.dockerignore
+
+# Node.js (si usas frontend con npm)
+node_modules/
+
+# IDEs y editores
+.vscode/
+.idea/
+*.iml
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

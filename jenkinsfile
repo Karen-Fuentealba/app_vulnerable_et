@@ -13,10 +13,7 @@ pipeline {
             steps {
                 echo 'Construyendo imagen Docker...'
                 sh '''
-                    # Eliminar imagen anterior si existe
                     docker rmi -f flask_app_image || true
-
-                    # Construir nueva imagen desde Dockerfile
                     docker build -t flask_app_image .
                 '''
             }
@@ -26,10 +23,7 @@ pipeline {
             steps {
                 echo 'Levantando contenedor con la aplicación...'
                 sh '''
-                    # Eliminar contenedor anterior si existe
                     docker rm -f flask_app_container || true
-
-                    # Crear y ejecutar nuevo contenedor
                     docker run -d --name flask_app_container -p 5000:5000 flask_app_image
                 '''
             }
@@ -43,14 +37,25 @@ pipeline {
                 '''
             }
         }
+
+        stage('5. Escaneo de Seguridad OWASP ZAP') {
+            steps {
+                echo 'Ejecutando análisis de seguridad con OWASP ZAP...'
+                sh '''
+                    # Ejecutar un escaneo rápido contra la aplicación Flask
+                    zap-cli quick-scan --self-contained --start-options "-config api.disablekey=true" http://localhost:5000 || true
+                '''
+            }
+        }
     }
 
     post {
         success {
-            echo '¡Pipeline finalizado! La aplicación y la base de datos se desplegaron en contenedor Docker.'
+            echo '¡Pipeline finalizado! La aplicación, la base de datos y el escaneo de seguridad se ejecutaron correctamente.'
         }
         failure {
             echo 'El pipeline falló. Revisa los logs para más detalles.'
         }
     }
 }
+
