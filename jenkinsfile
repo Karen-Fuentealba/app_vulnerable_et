@@ -42,20 +42,25 @@ pipeline {
             steps {
                 echo 'Ejecutando análisis de seguridad con OWASP ZAP...'
                 sh '''
-                    # Ejecutar un escaneo rápido contra la aplicación Flask
-                    zap-cli quick-scan --self-contained --start-options "-config api.disablekey=true" http://localhost:5000 || true
+                    docker run --rm -v $(pwd):/zap/wrk/:rw owasp/zap2docker-stable \
+                        zap-baseline.py -t http://flask_app_container:5000 -r zap_report.html
                 '''
             }
         }
     }
 
     post {
+        always {
+            archiveArtifacts artifacts: 'zap_report.html', fingerprint: true
+        }
         success {
-            echo '¡Pipeline finalizado! La aplicación, la base de datos y el escaneo de seguridad se ejecutaron correctamente.'
+            echo 'Pipeline completado con éxito y reporte ZAP generado.'
         }
         failure {
-            echo 'El pipeline falló. Revisa los logs para más detalles.'
-        }
+            echo 'El pipeline falló. Revisa los logs y el reporte ZAP.'
+    }
+
+
     }
 }
 
