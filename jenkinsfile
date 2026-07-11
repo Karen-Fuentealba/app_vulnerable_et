@@ -41,9 +41,12 @@ pipeline {
         stage('5. Escaneo de Seguridad OWASP ZAP') {
             steps {
                 echo 'Ejecutando análisis de seguridad con OWASP ZAP...'
-                sh '''
-                    # Lanzar un escaneo baseline con ZAP instalado en el sistema
-                    sh '/usr/share/zaproxy/zap.sh -cmd -quickurl http://flask_app_container:5000 -quickout zap_report.html -port 8090'
+               sh '''
+                   # Lanzar un escaneo baseline con ZAP instalado en el sistema
+                   /usr/share/zaproxy/zap.sh -cmd \
+                   -quickurl http://flask_app_container:5000 \
+                   -quickout zap_report.html \
+                   -port 8090
             }
                 '''
             }
