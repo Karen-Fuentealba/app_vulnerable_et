@@ -43,7 +43,8 @@ pipeline {
                 echo 'Ejecutando análisis de seguridad con OWASP ZAP...'
                 sh '''
                     # Lanzar un escaneo baseline con ZAP instalado en el sistema
-                    sh '/opt/zap/zap.sh -cmd -quickurl http://flask_app_container:5000 -quickout zap_report.html'
+                    sh '/usr/share/zaproxy/zap.sh -cmd -quickurl http://flask_app_container:5000 -quickout zap_report.html -port 8090'
+            }
                 '''
             }
         }
