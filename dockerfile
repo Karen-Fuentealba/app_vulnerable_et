@@ -8,8 +8,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-# Usar ENTRYPOINT para inicializar la base
-ENTRYPOINT ["python", "create_db.py"]
-
-# CMD solo para arrancar Flask
-CMD ["python", "vulnerable_flask_app.py"]
+# Inicializar DB y luego arrancar Flask
+CMD ["sh", "-c", "python create_db.py && flask run --host=0.0.0.0 --port=5000"]
